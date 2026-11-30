@@ -1,4 +1,4 @@
-// Last updated: 11/30/2026, 7:37:29 PM
+// Last updated: 11/30/2026, 7:50:25 PM
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -14,21 +14,17 @@
  *     }
  * }
  */
+
+ // SECOND METHOD TO SOLVE (Using a range checking algorithm for every node)
 class Solution {
-    List<Integer> li = new ArrayList<>();
     public boolean isValidBST(TreeNode root) {
-        inorder(root);
-
-        for(int i=1; i<li.size(); i++){
-            if(li.get(i-1) >= li.get(i)) return false;
-        }
-
-        return true;
+        return check(root, Long.MIN_VALUE, Long.MAX_VALUE);
     }
-    public void inorder(TreeNode root){
-        if(root == null) return;
-        inorder(root.left);
-        li.add(root.val);
-        inorder(root.right);
+    public boolean check(TreeNode root, long min, long max){
+        if(root == null) return true;
+
+        if(root.val <= min || root.val >= max) return false;
+
+        return check(root.left, min, root.val) && check(root.right, root.val, max);
     }
 }
