@@ -1,28 +1,26 @@
-// Last updated: 12/11/2026, 2:56:28 PM
+// Last updated: 12/11/2026, 3:00:44 PM
 class Solution {
     public List<Integer> partitionLabels(String s) {
         // store the last index
-        HashMap<Character, Integer> lastIndex = new HashMap<>();
-        List<Integer> list = new ArrayList<>();
+        int[] last = new int[26];
+        List<Integer> ans = new ArrayList<>();
 
-        for(int i=0; i<s.length(); i++){
-            char ch = s.charAt(i);
-            lastIndex.put(ch, i); 
+        for (int i = 0; i < s.length(); i++) {
+            last[s.charAt(i) - 'a'] = i;
         }
 
-        int maxIndex = Integer.MIN_VALUE;
-        String s1 = "";
+        int lastIndex = 0;
+        int count = 0;
         for(int i=0; i<s.length(); i++){
-            char ch = s.charAt(i);
-            s1 = s1 + ch;
-            maxIndex = Math.max(maxIndex, lastIndex.get(ch));
-            
-            if(maxIndex == i){
-                list.add(s1.length());
-                s1 = "";
+            count++;
+            lastIndex = Math.max(last[s.charAt(i) - 'a'], lastIndex);
+
+            if(lastIndex == i){
+                ans.add(count);
+                count = 0;
             }
         }
 
-        return list;
+        return ans;
     }
 }
