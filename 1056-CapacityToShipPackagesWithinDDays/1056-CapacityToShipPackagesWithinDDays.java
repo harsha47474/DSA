@@ -1,35 +1,39 @@
-// Last updated: 11/30/2026, 7:10:59 PM
+// Last updated: 12/11/2026, 10:38:28 AM
 class Solution {
-    public int shipWithinDays(int[] weights, int k) {
+    public int shipWithinDays(int[] weights, int days) {
         int n = weights.length;
-        int left = 0;
-        int right = 0;
-        int ans = 0;
-        for(int i=0;i<n;i++){
-            left = Math.max(left,weights[i]);
-            right+=weights[i];
+        int limit = 0;
+        int max = Integer.MIN_VALUE;
+        for(int num: weights){
+            limit += num;
+            max = Math.max(max, num);
         }
-        if(n==1) return right;
 
-        while(left<=right){
-            int mid = left + (right - left)/2;
-            int days = 0;
-            int count = 1;
-            for(int i = 0;i<n;i++){
-                if(days+weights[i]<=mid){
-                    days+=weights[i];
-                }else{
-                    count++;
-                    days=weights[i];
+        int lo = max;
+        int ro = limit;
+        int minDays = 0;
+
+        while(lo <= ro){
+            int mid = lo + (ro - lo) / 2;
+
+            int sum = 0;
+            int daysCount = 1;
+            for(int i=0; i<n; i++){
+                if(sum + weights[i] > mid) {
+                    sum = 0;
+                    daysCount++;
                 }
+                sum += weights[i];
             }
-            if(count<=k){
-                ans = mid;
-                right = mid-1;
-            }else{
-                left = mid+1;
+
+            if(daysCount <= days){
+                minDays = mid;
+                ro = mid - 1;
+            } else {
+                lo = mid + 1;
             }
         }
-        return ans;
+
+        return minDays;
     }
 }
