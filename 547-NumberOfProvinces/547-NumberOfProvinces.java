@@ -1,4 +1,4 @@
-// Last updated: 12/15/2026, 7:26:19 PM
+// Last updated: 12/15/2026, 7:38:02 PM
 class Solution {
 
     public void dfs(int[][] isConnected, int city, boolean[] visited) {
