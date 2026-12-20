@@ -1,4 +1,4 @@
-// Last updated: 11/30/2026, 7:09:46 PM
+// Last updated: 12/21/2026, 1:19:29 AM
 class Solution {
     public long subArrayRanges(int[] arr) {
         int[] nse = findNSE(arr); // Next Smaller Element
