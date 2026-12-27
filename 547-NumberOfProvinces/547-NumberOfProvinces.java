@@ -1,9 +1,10 @@
-// Last updated: 12/15/2026, 7:38:02 PM
+// Last updated: 12/27/2026, 1:22:01 PM
 class Solution {
 
     public void dfs(int[][] isConnected, int city, boolean[] visited) {
         int n = isConnected.length;
-
+        if (visited[city])
+            return;
         visited[city] = true;
 
         for (int nextCity = 0; nextCity < n; nextCity++) {
@@ -18,7 +19,7 @@ class Solution {
     public int findCircleNum(int[][] isConnected) {
         int n = isConnected.length;
 
-        boolean visited[] = new boolean[n * n];
+        boolean[] visited = new boolean[n];
         int provinces = 0;
 
         for (int city = 0; city < n; city++) {
