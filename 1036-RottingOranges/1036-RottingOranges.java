@@ -1,52 +1,52 @@
-// Last updated: 12/28/2026, 2:01:13 PM
+// Last updated: 12/29/2026, 1:00:43 PM
 class Solution {
-
-    public int numberOfNodesToGetRotten(int[][] grid, int nodes, int r, int c, boolean[][] visited) {
-        int m = grid.length;
-        int n = grid[0].length;
-
-        if (r < 0 || r >= m || c < 0 || c >= n)
-            return Integer.MAX_VALUE;
-
-        if (visited[r][c] || grid[r][c] == 0)
-            return Integer.MAX_VALUE;
-
-        if (grid[r][c] == 2) {
-            return nodes;
-        }
-
-        visited[r][c] = true;
-
-        int n1 = numberOfNodesToGetRotten(grid, nodes + 1, r + 1, c, visited);
-        int n2 = numberOfNodesToGetRotten(grid, nodes + 1, r - 1, c, visited);
-        int n3 = numberOfNodesToGetRotten(grid, nodes + 1, r, c + 1, visited);
-        int n4 = numberOfNodesToGetRotten(grid, nodes + 1, r, c - 1, visited);
-
-        visited[r][c] = false;
-
-        return Math.min(Math.min(n1, n2), Math.min(n3, n4));
-    }
-
     public int orangesRotting(int[][] grid) {
         int m = grid.length;
         int n = grid[0].length;
 
-        boolean[][] visited = new boolean[m][n];
+        Queue<int[]> q = new LinkedList<>();
 
-        int minMins = 0;
+        int freshOranges = 0;
 
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-                if (grid[i][j] == 1) {
-                    int node = numberOfNodesToGetRotten(grid, 0, i, j, visited);
-                    minMins = Math.max(node, minMins);
-
-                    if (minMins == Integer.MAX_VALUE)
-                        return -1;
+                if (grid[i][j] == 2) {
+                    q.offer(new int[] { i, j });
+                } else if (grid[i][j] == 1) {
+                    freshOranges++;
                 }
             }
         }
 
-        return minMins;
+        if (freshOranges == 0)
+            return 0;
+
+        int[][] directions = { { -1, 0 }, { 1, 0 }, { 0, 1 }, { 0, -1 } };
+        int minutes = 0;
+
+        while (!q.isEmpty()) {
+            int N = q.size();
+
+            while (N-- > 0) {
+                int[] curr = q.poll();
+                int i = curr[0];
+                int j = curr[1];
+
+                for (int[] dir : directions) {
+                    int new_i = i + dir[0];
+                    int new_j = j + dir[1];
+
+                    if (new_i >= 0 && new_i < m && new_j >= 0 && new_j < n && grid[new_i][new_j] == 1) {
+                        grid[new_i][new_j] = 2;
+                        freshOranges--;
+                        q.offer(new int[]{new_i, new_j});
+                    }
+                }
+            }
+            minutes++;
+        }
+
+        if(freshOranges == 0) return minutes - 1;
+        return -1;
     }
 }
