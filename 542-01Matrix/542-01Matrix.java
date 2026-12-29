@@ -1,4 +1,4 @@
-// Last updated: 12/29/2026, 1:20:03 PM
+// Last updated: 12/29/2026, 1:22:01 PM
 class Solution {
     public int[][] updateMatrix(int[][] mat) {
         int m = mat.length;
@@ -37,9 +37,8 @@ class Solution {
                     int new_i = i + dir[0];
                     int new_j = j + dir[1];
 
-                    if(new_i >= 0 && new_i < m && new_j >= 0 && new_j < n && mat[new_i][new_j] == 1){
+                    if(new_i >= 0 && new_i < m && new_j >= 0 && new_j < n && mat[new_i][new_j] == 1 && ans[new_i][new_j] == 0){
                         ans[new_i][new_j] = level + 1;
-                        mat[new_i][new_j] = 0;
                         q.offer(new int[]{new_i, new_j});
                     }
                 }
