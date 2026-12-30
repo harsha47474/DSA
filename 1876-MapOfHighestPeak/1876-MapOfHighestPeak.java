@@ -1,4 +1,4 @@
-// Last updated: 12/30/2026, 10:24:38 AM
+// Last updated: 12/30/2026, 10:26:24 AM
 class Coord {
     int x;
     int y;
@@ -21,7 +21,6 @@ class Solution {
 
 
         int[][] directions = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}; // north east west south directions
-        int level = 0; // tracking the levels of bfs traversal
 
 
 
@@ -49,12 +48,11 @@ class Solution {
                     int new_y = y + dir[1];
 
                     if (new_x >= 0 && new_x < m && new_y >= 0 && new_y < n && isWater[new_x][new_y] == 0 && height[new_x][new_y] == 0) {
-                        height[new_x][new_y] = level + 1;
+                        height[new_x][new_y] = height[x][y] + 1;
                         q.offer(new Coord(new_x, new_y));
                     }
                 }
             }
-            level++;
         }
         
         return height;
